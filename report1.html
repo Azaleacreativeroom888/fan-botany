@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>木の種類一覧 | 植物のもり</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --moss:#1d3b2a; --deep:#2b5a3c; --leaf:#5f9a54; --mist:#d3e8d4;
+  --sun:#f6eaa6; --paper:#f4f1dc; --bark:#6a4a2e; --ink:#1c2a20;
+}
+*{box-sizing:border-box;margin:0}
+body{font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;color:var(--ink);background:var(--paper);line-height:1.9}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--deep);outline-offset:3px}
+
+/* header */
+.top{position:relative;overflow:hidden;color:var(--paper);background:linear-gradient(180deg,#2b5a3c 0%,#3f7a48 100%);padding-bottom:3.5rem}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 5vw;position:relative;z-index:2}
+.logo{font-family:"Shippori Mincho",serif;font-weight:700;font-size:1.15rem;text-decoration:none}
+nav ul{list-style:none;display:flex;gap:1.6rem;padding:0}
+nav a{text-decoration:none;font-weight:500;font-size:.95rem;padding:4px 2px;border-bottom:2px solid transparent}
+nav a:hover,nav a[aria-current]{border-color:var(--sun)}
+.heading{position:relative;z-index:2;text-align:center;padding:2.5rem 6vw 0}
+.heading h1{font-family:"Shippori Mincho",serif;font-size:clamp(2rem,6vw,3rem);letter-spacing:.18em}
+.heading p{margin-top:.5rem;font-weight:500;letter-spacing:.06em}
+.rays{position:absolute;inset:0;pointer-events:none;opacity:.35;mix-blend-mode:soft-light}
+.rays span{position:absolute;top:-10%;height:130%;background:linear-gradient(180deg,#fffac8,rgba(255,250,200,0));transform:skewX(-14deg)}
+.rays span:nth-child(1){left:10%;width:8%}
+.rays span:nth-child(2){left:42%;width:12%}
+.rays span:nth-child(3){left:78%;width:7%}
+.hill{position:absolute;left:0;bottom:-1px;width:100%;height:42px;display:block}
+
+/* list */
+main{max-width:62rem;margin:0 auto;padding:2.5rem 6vw 5rem}
+.note{text-align:center;margin-bottom:2.4rem}
+.trees{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(17rem,1fr));gap:1.4rem}
+.tree{background:#fffdf0;border-radius:12px;padding:1.3rem 1.4rem 1.5rem;box-shadow:0 4px 0 rgba(29,59,42,.18);border-top:6px solid var(--leaf)}
+.tree.conifer{border-top-color:var(--deep)}
+.kind{display:inline-block;font-size:.75rem;font-weight:700;background:var(--mist);color:var(--deep);padding:0 .7rem;border-radius:999px}
+.name{font-family:"Shippori Mincho",serif;font-size:1.5rem;font-weight:700;line-height:1.4;margin-top:.5rem}
+.sci{font-style:italic;font-size:.9rem;color:var(--deep);margin-bottom:.6rem}
+.desc{font-size:.93rem}
+
+.back{display:inline-block;margin-top:2.8rem;text-decoration:none;font-weight:700;color:var(--deep);border:2px solid var(--leaf);border-radius:999px;padding:.4rem 1.4rem;transition:background .2s}
+.back:hover{background:var(--mist)}
+
+footer{background:var(--moss);color:var(--mist);text-align:center;padding:2rem 6vw;font-size:.9rem}
+
+@media (max-width:640px){
+  header{flex-direction:column;gap:.4rem;padding-top:14px}
+  nav ul{gap:1rem}
+}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="rays" aria-hidden="true"><span></span><span></span><span></span></div>
+  <header>
+    <a class="logo" href="index.html">植物のもり</a>
+    <nav aria-label="メインメニュー">
+      <ul>
+        <li><a href="index.html">トップ</a></li>
+        <li><a href="blog.html">ブログ</a></li>
+        <li><a href="column.html" aria-current="page">コラム</a></li>
+        <li><a href="about.html">このサイトについて</a></li>
+      </ul>
+    </nav>
+  </header>
+  <div class="heading">
+    <h1>木の種類一覧</h1>
+    <p>名前・学術名・解説</p>
+  </div>
+  <svg class="hill" viewBox="0 0 1200 42" preserveAspectRatio="none" aria-hidden="true"><path d="M0 42 V22 Q150 0 300 20 T600 18 T900 22 T1200 14 V42Z" fill="#f4f1dc"/></svg>
+</div>
+
+<main>
+  <p class="note">日本でよく見かける木を、少しずつ増やしていきます。</p>
+
+  <!--
+    木を追加するときは、下の <li class="tree"> を1つコピーして書き換えてください。
+    針葉樹は class="tree conifer"、広葉樹は class="tree" にすると上の線の色が変わります。
+  -->
+  <ul class="trees">
+
+    <li class="tree conifer">
+      <span class="kind">針葉樹</span>
+      <h2 class="name">スギ</h2>
+      <p class="sci">Cryptomeria japonica</p>
+      <p class="desc">日本固有の常緑の針葉樹で、まっすぐ高く育ちます。昔から建築材や桶、樽などに使われてきました。鹿児島県の屋久島には、屋久杉と呼ばれる樹齢の長い巨木があります。</p>
+    </li>
+
+    <li class="tree conifer">
+      <span class="kind">針葉樹</span>
+      <h2 class="name">ヒノキ</h2>
+      <p class="sci">Chamaecyparis obtusa</p>
+      <p class="desc">日本固有の常緑の針葉樹です。材はよい香りがして強く、寺社や城など、長く残る建物にも使われてきました。お風呂や家具にも人気があります。</p>
+    </li>
+
+    <li class="tree conifer">
+      <span class="kind">針葉樹</span>
+      <h2 class="name">クロマツ</h2>
+      <p class="sci">Pinus thunbergii</p>
+      <p class="desc">海岸近くに多い常緑の針葉樹で、黒っぽくごつごつした樹皮が名前の由来です。潮風に強いので、海岸の防風林や防砂林として植えられてきました。</p>
+    </li>
+
+    <li class="tree">
+      <span class="kind">広葉樹</span>
+      <h2 class="name">ブナ</h2>
+      <p class="sci">Fagus crenata</p>
+      <p class="desc">涼しい地域の山にひろがる落葉広葉樹で、日本の冷温帯の森を代表する木です。青森県と秋田県にまたがる白神山地のブナ林は、世界自然遺産になっています。</p>
+    </li>
+
+    <li class="tree">
+      <span class="kind">広葉樹</span>
+      <h2 class="name">ケヤキ</h2>
+      <p class="sci">Zelkova serrata</p>
+      <p class="desc">ほうきを逆さにしたような樹形の落葉広葉樹です。夏は涼しい木陰をつくるので、街路樹や公園によく植えられています。材はかたく、家具や建築にも使われます。</p>
+    </li>
+
+    <li class="tree">
+      <span class="kind">広葉樹</span>
+      <h2 class="name">イチョウ</h2>
+      <p class="sci">Ginkgo biloba</p>
+      <p class="desc">扇形の葉をもつ落葉樹で、数億年前から近い仲間が地球にいたことから「生きた化石」と呼ばれます。秋には黄色く色づき、雌の木には銀杏（ぎんなん）が実ります。</p>
+    </li>
+
+    <li class="tree">
+      <span class="kind">広葉樹</span>
+      <h2 class="name">クスノキ</h2>
+      <p class="sci">Cinnamomum camphora</p>
+      <p class="desc">暖かい地域に多い常緑の大木で、葉や材にさわやかな香りがあります。この香りの成分が樟脳（しょうのう）の原料です。神社の境内で御神木として見かけることも多い木です。</p>
+    </li>
+
+    <li class="tree">
+      <span class="kind">広葉樹</span>
+      <h2 class="name">ソメイヨシノ</h2>
+      <p class="sci">Cerasus × yedoensis</p>
+      <p class="desc">日本でもっとも身近なサクラです。江戸時代の終わりごろに、江戸の染井村の植木屋から広まったとされています。葉が出る前に、淡いピンクの花がいっせいに咲きます。</p>
+    </li>
+
+    <li class="tree">
+      <span class="kind">広葉樹</span>
+      <h2 class="name">イロハモミジ</h2>
+      <p class="sci">Acer palmatum</p>
+      <p class="desc">手のひらのように切れ込んだ葉をもつ落葉樹で、秋になると赤や黄色に色づきます。葉の切れ込みを「いろは…」と数えたことが名前の由来といわれます。</p>
+    </li>
+
+    <li class="tree">
+      <span class="kind">広葉樹</span>
+      <h2 class="name">コナラ</h2>
+      <p class="sci">Quercus serrata</p>
+      <p class="desc">雑木林や里山に多い落葉広葉樹で、秋にどんぐりをつけます。むかしは薪や炭の原料にされ、シイタケを育てる原木としても使われてきました。</p>
+    </li>
+
+    <li class="tree">
+      <span class="kind">広葉樹</span>
+      <h2 class="name">ミズナラ</h2>
+      <p class="sci">Quercus crispula</p>
+      <p class="desc">涼しい山地に生える落葉広葉樹で、コナラよりも大きなどんぐりをつけます。材はかたく、ウイスキーの樽に使われることでも知られています。</p>
+    </li>
+
+    <li class="tree">
+      <span class="kind">広葉樹</span>
+      <h2 class="name">シラカンバ</h2>
+      <p class="sci">Betula platyphylla</p>
+      <p class="desc">白い樹皮が目立つ落葉広葉樹で、「シラカバ」とも呼ばれます。寒い地方や高原に多く、北海道や長野県の景色を象徴する木のひとつです。</p>
+    </li>
+
+  </ul>
+
+  <a class="back" href="column.html">‹ コラムにもどる</a>
+</main>
+
+<footer>
+  <p>&copy; 植物のもり</p>
+</footer>
+
+</body>
+</html>
